@@ -17,7 +17,6 @@
 
   --container: 1180px;
   --radius: 24px;
-  --radius-sm: 16px;
   --header-height: 82px;
   --transition: 180ms ease;
 }
@@ -311,7 +310,18 @@ h3 {
   list-style: none;
 }
 
-.hero-tags li,
+.hero-tags li {
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 199, 255, 0.2);
+  background: rgba(127, 199, 255, 0.06);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: default;
+  opacity: 0.85;
+}
+
 .pill-list li {
   padding: 0.58rem 0.85rem;
   border-radius: 999px;
@@ -364,35 +374,27 @@ h3 {
 
 .floating-note {
   position: absolute;
-  max-width: 250px;
-  padding: 1rem 1.05rem;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 18px;
-  background: rgba(16, 18, 23, 0.92);
-  box-shadow: var(--shadow);
+  top: 1.5rem;
+  left: 1.5rem;
+  max-width: 240px;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(16, 18, 23, 0.75);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
 }
 
 .floating-note strong {
   display: block;
+  font-size: 0.9rem;
   margin-bottom: 0.2rem;
-  font-size: 0.95rem;
 }
 
 .floating-note span {
-  display: block;
+  font-size: 0.8rem;
   color: var(--muted);
-  font-size: 0.86rem;
   line-height: 1.5;
-}
-
-.floating-note-top {
-  top: 2rem;
-  left: -1.3rem;
-}
-
-.floating-note-bottom {
-  right: -1.3rem;
-  bottom: 2rem;
 }
 
 .cards-grid,
@@ -551,16 +553,6 @@ h3 {
 
   .studio-box {
     max-width: none;
-  }
-
-  .floating-note-top {
-    top: 1rem;
-    left: 1rem;
-  }
-
-  .floating-note-bottom {
-    right: 1rem;
-    bottom: 1rem;
   }
 }
 

@@ -21,7 +21,7 @@ if (menuToggle && menu) {
 const revealItems = document.querySelectorAll('.reveal');
 
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
+  const revealObserver = new IntersectionObserver((entries, currentObserver) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
@@ -32,7 +32,48 @@ if ('IntersectionObserver' in window) {
     threshold: 0.12
   });
 
-  revealItems.forEach((item) => observer.observe(item));
+  revealItems.forEach((item) => revealObserver.observe(item));
 } else {
   revealItems.forEach((item) => item.classList.add('is-visible'));
+}
+
+const trackedSections = document.querySelectorAll('section[id]');
+const navBySection = new Map();
+
+menuLinks.forEach((link) => {
+  const sectionId = link.dataset.section;
+  if (sectionId) {
+    navBySection.set(sectionId, link);
+  }
+});
+
+function clearActiveMenu() {
+  menuLinks.forEach((link) => {
+    link.classList.remove('is-active');
+    link.removeAttribute('aria-current');
+  });
+}
+
+if ('IntersectionObserver' in window && trackedSections.length) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    const visibleEntries = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+    if (!visibleEntries.length) return;
+
+    const activeSectionId = visibleEntries[0].target.id;
+    const activeLink = navBySection.get(activeSectionId);
+
+    if (!activeLink) return;
+
+    clearActiveMenu();
+    activeLink.classList.add('is-active');
+    activeLink.setAttribute('aria-current', 'true');
+  }, {
+    rootMargin: "-20% 0px -55% 0px",
+    threshold: [0.2, 0.4, 0.6]
+  });
+
+  trackedSections.forEach((section) => sectionObserver.observe(section));
 }

@@ -46,10 +46,10 @@
         </button>
 
         <ul class="menu" id="menu" role="list">
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#enfoque">Enfoque</a></li>
-          <li><a href="#colaboracion">Colaboración</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#servicios" data-section="servicios">Servicios</a></li>
+          <li><a href="#enfoque" data-section="enfoque">Enfoque</a></li>
+          <li><a href="#colaboracion" data-section="colaboracion">Colaboración</a></li>
+          <li><a href="#contacto" data-section="contacto">Contacto</a></li>
         </ul>
       </nav>
     </div>
@@ -81,14 +81,6 @@
             <a class="button button-primary" href="#contacto">Cuéntame tu proyecto</a>
             <a class="button button-secondary" href="#servicios">Ver servicios</a>
           </div>
-
-          <ul class="hero-tags" role="list" aria-label="Puntos destacados">
-            <li>Diseño web a medida</li>
-            <li>Open source</li>
-            <li>Accesibilidad</li>
-            <li>Sostenibilidad web</li>
-            <li>Coordinación con desarrollo</li>
-          </ul>
         </div>
 
         <div class="hero-media">
@@ -100,11 +92,6 @@
               height="1440"
             />
           </figure>
-
-          <div class="floating-note" aria-hidden="true">
-            <strong>Diseño a medida</strong>
-            <span>interfaces con intención, no plantillas al azar</span>
-          </div>
         </div>
       </div>
     </section>
@@ -289,8 +276,15 @@
             Una colaboración pensada para proyectos que necesitan criterio visual,
             implementación cuidada y comunicación fluida entre ambas partes.
           </p>
-          <a class="text-link" href="https://torreznoestudio.com" target="_blank" rel="noopener">
+          <a
+            class="text-link external-link"
+            href="https://torreznoestudio.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver Torrezno Estudio, abre en una nueva pestaña"
+          >
             Ver el estudio
+            <span aria-hidden="true">↗</span>
           </a>
         </aside>
       </div>
@@ -312,7 +306,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <p>© 2026 Ana Maleno · anamaleno.design</p>
-      <p>Diseño hecho por Ana Maleno · Desarrollo por <a href="https://martatorre.dev" target="_blank" rel="noopener">Marta Torre</a></p>
+      <p>Diseño hecho por Ana Maleno · Desarrollo por Marta Torre</p>
     </div>
   </footer>
 

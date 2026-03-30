@@ -29,6 +29,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 110px;
 }
 
 body {
@@ -130,12 +131,23 @@ select {
   color: var(--muted);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color var(--transition), color var(--transition);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+  border: 1px solid transparent;
 }
 
 .menu a:hover {
   color: var(--text);
   background: rgba(255, 255, 255, 0.05);
+}
+
+.menu a.is-active,
+.menu a[aria-current="true"] {
+  color: var(--text);
+  background: rgba(127, 199, 255, 0.1);
+  border-color: rgba(127, 199, 255, 0.28);
 }
 
 .menu-toggle {
@@ -275,7 +287,10 @@ h3 {
   border-radius: 999px;
   font-weight: 800;
   text-decoration: none;
-  transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+  transition:
+    transform var(--transition),
+    background-color var(--transition),
+    border-color var(--transition);
 }
 
 .button:hover {
@@ -300,7 +315,6 @@ h3 {
   border-color: rgba(255, 255, 255, 0.22);
 }
 
-.hero-tags,
 .pill-list {
   display: flex;
   flex-wrap: wrap;
@@ -308,18 +322,6 @@ h3 {
   margin: 2rem 0 0;
   padding: 0;
   list-style: none;
-}
-
-.hero-tags li {
-  padding: 0.55rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid rgba(127, 199, 255, 0.2);
-  background: rgba(127, 199, 255, 0.06);
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: default;
-  opacity: 0.85;
 }
 
 .pill-list li {
@@ -370,31 +372,6 @@ h3 {
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: 42% center;
-}
-
-.floating-note {
-  position: absolute;
-  top: 1.5rem;
-  left: 1.5rem;
-  max-width: 240px;
-  padding: 0.9rem 1rem;
-  border-radius: 16px;
-  border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(16, 18, 23, 0.75);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-}
-
-.floating-note strong {
-  display: block;
-  font-size: 0.9rem;
-  margin-bottom: 0.2rem;
-}
-
-.floating-note span {
-  font-size: 0.8rem;
-  color: var(--muted);
-  line-height: 1.5;
 }
 
 .cards-grid,
@@ -449,14 +426,22 @@ h3 {
 
 .text-link {
   display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   margin-top: 1rem;
-  font-weight: 800;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
 .text-link:hover {
   color: var(--accent);
+}
+
+.external-link span {
+  font-size: 0.95em;
 }
 
 .section-contact {
@@ -484,9 +469,9 @@ h3 {
   font-family: var(--font-display);
   font-size: clamp(1.3rem, 3vw, 2rem);
   font-weight: 800;
-  text-decoration: none;
-  border-bottom: 3px solid var(--accent);
-  padding-bottom: 0.15rem;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
   word-break: break-word;
 }
 
@@ -592,12 +577,6 @@ h3 {
 
   .hero {
     padding-top: 2.3rem;
-  }
-
-  .floating-note {
-    position: static;
-    max-width: none;
-    margin-top: 1rem;
   }
 
   .footer-grid {

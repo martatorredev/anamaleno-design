@@ -3,987 +3,324 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ana Maleno — Diseño gráfico y web</title>
-  <meta name="description" content="Ana Maleno, diseñadora gráfica y web en Zaragoza. Identidad visual, diseño web con Figma y WordPress." />
+  <title>Ana Maleno — diseño web a medida</title>
+  <meta
+    name="description"
+    content="Diseño web a medida en Figma o Penpot, con foco en accesibilidad, sostenibilidad y coordinación con desarrollo."
+  />
+  <meta name="theme-color" content="#101217" />
+
+  <meta property="og:title" content="Ana Maleno — diseño web a medida" />
+  <meta
+    property="og:description"
+    content="Diseño web a medida en Figma o Penpot, con foco en accesibilidad, sostenibilidad y coordinación con desarrollo."
+  />
+  <meta property="og:type" content="website" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
-
-  <style>
-    /* ── RESET & TOKENS ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      /* Paleta */
-      --bg:        #0b0d14;   /* fondo principal */
-      --bg2:       #12151f;   /* fondo sección alternativa */
-      --surface:   #1a1e2e;   /* tarjetas / superficies elevadas */
-      --border:    #252a3d;   /* bordes sutiles */
-      --orange:    #e8560a;   /* acento principal — 4.7:1 sobre --bg */
-      --orange-lt: #ff7c3a;   /* acento hover / variante clara — 6.2:1 sobre --bg */
-      --white:     #f0f2f7;   /* texto principal — 16.8:1 sobre --bg ✓ */
-      --muted:     #8d93a8;   /* texto secundario — 4.6:1 sobre --bg ✓ */
-      --on-orange: #0b0d14;   /* texto sobre fondo naranja */
-
-      /* Tipografía */
-      --font-title: 'Syne', sans-serif;
-      --font-body:  'IBM Plex Sans', sans-serif;
-      --font-mono:  'IBM Plex Mono', monospace;
-
-      /* Espacios */
-      --gap: clamp(3rem, 6vw, 6rem);
-      --pad: clamp(1.5rem, 5vw, 4rem);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-      }
-      .reveal { opacity: 1 !important; transform: none !important; }
-      html { scroll-behavior: auto; }
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    /* ── SKIP LINK (WCAG 2.4.1) ── */
-    .skip-link {
-      position: absolute;
-      top: -999px; left: 1rem;
-      background: var(--orange);
-      color: var(--on-orange);
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: 0.875rem;
-      padding: 0.6rem 1.2rem;
-      z-index: 9999;
-      text-decoration: none;
-      border-radius: 2px;
-    }
-    .skip-link:focus { top: 1rem; }
-
-    /* ── FOCUS VISIBLE (WCAG 2.4.11) ── */
-    :focus-visible {
-      outline: 2px solid var(--orange-lt);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.25rem var(--pad);
-      background: rgba(11,13,20,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      font-family: var(--font-title);
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--white);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-    .nav-logo span { color: var(--orange); }
-    .nav-links {
-      display: flex; gap: 2rem;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-      /* WCAG 2.5.8: target mínimo — padding para área táctil */
-      padding: 0.4rem 0.2rem;
-      min-height: 24px;
-      display: inline-flex; align-items: center;
-    }
-    .nav-links a:hover { color: var(--white); }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100svh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding-top: 5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Cuadrícula de fondo decorativa */
-    #hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 60px 60px;
-      opacity: 0.35;
-      pointer-events: none;
-    }
-    /* Gradiente que desvanece la cuadrícula en el centro */
-    #hero::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 70% 80% at 30% 60%, transparent 30%, var(--bg) 100%);
-      pointer-events: none;
-    }
-
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 4rem var(--pad) 4rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--orange);
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.6s 0.1s ease forwards;
-    }
-    .hero-tag::before {
-      content: '';
-      display: block;
-      width: 20px; height: 2px;
-      background: var(--orange);
-    }
-
-    h1 {
-      font-family: var(--font-title);
-      font-size: clamp(3rem, 6.5vw, 6.5rem);
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-      color: var(--white);
-      opacity: 0;
-      animation: fadeUp 0.7s 0.25s ease forwards;
-    }
-    h1 .accent { color: var(--orange); display: block; }
-
-    .hero-sub {
-      margin-top: 2rem;
-      font-size: 1.05rem;
-      font-weight: 400;
-      color: var(--muted);
-      max-width: 420px;
-      line-height: 1.7;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.4s ease forwards;
-    }
-
-    .hero-actions {
-      margin-top: 2.5rem;
-      display: flex; align-items: center; gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.55s ease forwards;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: 0.9rem;
-      text-decoration: none;
-      padding: 0.75rem 1.75rem;
-      min-height: 44px; /* WCAG 2.5.8 */
-      border-radius: 2px;
-      transition: background 0.2s, color 0.2s, transform 0.15s;
-      cursor: pointer;
-      border: none;
-    }
-    .btn:active { transform: translateY(1px); }
-
-    .btn-primary {
-      background: var(--orange);
-      color: var(--on-orange);
-    }
-    .btn-primary:hover { background: var(--orange-lt); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.04); }
-
-    .hero-right {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4rem 2rem;
-    }
-
-    /* Forma geométrica placeholder para la foto */
-    .hero-photo-frame {
-      position: relative;
-      width: min(380px, 85%);
-      aspect-ratio: 3/4;
-    }
-    .hero-photo-frame .frame-border {
-      position: absolute;
-      inset: -12px -12px 12px 12px;
-      border: 1px solid var(--orange);
-      border-radius: 2px;
-      pointer-events: none;
-    }
-    .hero-photo-inner {
-      width: 100%; height: 100%;
-      background: var(--surface);
-      border-radius: 2px;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 1rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-photo-inner::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          transparent,
-          transparent 18px,
-          rgba(232,86,10,0.06) 18px,
-          rgba(232,86,10,0.06) 19px
-        );
-    }
-    .photo-placeholder-icon {
-      width: 56px; height: 56px;
-      border-radius: 50%;
-      background: var(--border);
-      display: flex; align-items: center; justify-content: center;
-      position: relative; z-index: 1;
-    }
-    .photo-placeholder-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      position: relative; z-index: 1;
-    }
-
-    /* Datos flotantes sobre la foto */
-    .hero-badge {
-      position: absolute;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 0.6rem 1rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .hero-badge strong {
-      display: block;
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: 0.85rem;
-      color: var(--white);
-      margin-bottom: 0.1rem;
-    }
-    .hero-badge-1 { bottom: -1rem; left: -3rem; }
-    .hero-badge-2 { top: 2rem; right: -2.5rem; }
-
-    /* ── SECCIONES GENÉRICAS ── */
-    .section {
-      padding: var(--gap) var(--pad);
-    }
-    .section-alt { background: var(--bg2); }
-
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--orange);
-      letter-spacing: 0.08em;
-      margin-bottom: 1rem;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .section-label::before {
-      content: '';
-      display: block;
-      width: 16px; height: 2px;
-      background: var(--orange);
-    }
-
-    h2 {
-      font-family: var(--font-title);
-      font-size: clamp(2.2rem, 4vw, 3.8rem);
-      font-weight: 800;
-      line-height: 1.0;
-      letter-spacing: -0.03em;
-      color: var(--white);
-      margin-bottom: 1.5rem;
-    }
-    h2 em {
-      font-style: normal;
-      color: var(--orange);
-    }
-
-    /* ── SOBRE MÍ ── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: start;
-      margin-top: 3rem;
-    }
-    .about-text p {
-      color: var(--muted);
-      line-height: 1.75;
-      margin-bottom: 1.2rem;
-    }
-    .about-text p strong { color: var(--white); font-weight: 500; }
-    .about-chips {
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-    .chip {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.35rem 0.8rem;
-      border-radius: 2px;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .chip:hover { border-color: var(--orange); color: var(--orange); }
-
-    .about-stats {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .stat-row {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      padding: 1.75rem 0;
-      border-top: 1px solid var(--border);
-    }
-    .stat-row:last-child { border-bottom: 1px solid var(--border); }
-    .stat-val {
-      font-family: var(--font-title);
-      font-size: 3rem;
-      font-weight: 800;
-      color: var(--white);
-      line-height: 1;
-      letter-spacing: -0.04em;
-    }
-    .stat-val span { color: var(--orange); }
-    .stat-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      max-width: 180px;
-      text-align: right;
-      line-height: 1.5;
-    }
-
-    /* ── SERVICIOS ── */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      margin-top: 3rem;
-      border: 1px solid var(--border);
-    }
-    .service-card {
-      background: var(--bg);
-      padding: 2.5rem;
-      position: relative;
-      transition: background 0.25s;
-      overflow: hidden;
-    }
-    .service-card:hover { background: var(--surface); }
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 0; height: 3px;
-      background: var(--orange);
-      transition: width 0.35s ease;
-    }
-    .service-card:hover::before { width: 100%; }
-    .service-idx {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--border);
-      margin-bottom: 1.5rem;
-      letter-spacing: 0.1em;
-    }
-    h3 {
-      font-family: var(--font-title);
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--white);
-      line-height: 1.15;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-    }
-    .service-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .service-tags {
-      margin-top: 1.5rem;
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-    }
-    .service-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--orange);
-      border: 1px solid rgba(232,86,10,0.3);
-      padding: 0.2rem 0.6rem;
-      border-radius: 2px;
-    }
-
-    /* ── PORTFOLIO ── */
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-    .portfolio-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 2px;
-      background: var(--surface);
-    }
-    .portfolio-card:first-child {
-      grid-column: span 2;
-    }
-    .portfolio-thumb {
-      aspect-ratio: 4/3;
-      background: var(--surface);
-      position: relative;
-      overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .portfolio-card:first-child .portfolio-thumb { aspect-ratio: 16/9; }
-
-    /* Patrón geométrico único por card */
-    .portfolio-thumb::before {
-      content: '';
-      position: absolute; inset: 0;
-      opacity: 0.15;
-      transition: opacity 0.4s;
-    }
-    .portfolio-card:nth-child(1) .portfolio-thumb::before {
-      background:
-        repeating-linear-gradient(0deg, var(--orange) 0, var(--orange) 1px, transparent 1px, transparent 40px),
-        repeating-linear-gradient(90deg, var(--orange) 0, var(--orange) 1px, transparent 1px, transparent 40px);
-    }
-    .portfolio-card:nth-child(2) .portfolio-thumb::before {
-      background: repeating-conic-gradient(var(--orange) 0%, transparent 0.8%, transparent 25%);
-    }
-    .portfolio-card:nth-child(3) .portfolio-thumb::before {
-      background: radial-gradient(circle at 50% 50%, var(--orange) 1px, transparent 1px) 0 0 / 30px 30px;
-    }
-    .portfolio-card:hover .portfolio-thumb::before { opacity: 0.35; }
-
-    .portfolio-thumb-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      position: relative; z-index: 1;
-    }
-    .portfolio-overlay {
-      position: absolute; inset: 0;
-      background: rgba(11,13,20,0.75);
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
-    .portfolio-overlay-cta {
-      font-family: var(--font-body);
-      font-weight: 500;
-      font-size: 0.85rem;
-      color: var(--white);
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 0.6rem 1.4rem;
-      border-radius: 2px;
-      transform: translateY(8px);
-      transition: transform 0.3s 0.05s;
-    }
-    .portfolio-card:hover .portfolio-overlay-cta { transform: translateY(0); }
-    .portfolio-meta {
-      padding: 1.1rem 1rem 1.2rem;
-      border-top: 1px solid var(--border);
-    }
-    .portfolio-title {
-      font-family: var(--font-title);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 0.2rem;
-    }
-    .portfolio-cat {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    /* ── COLABORACIÓN ── */
-    .collab-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: center;
-      margin-top: 3rem;
-    }
-    .collab-text p {
-      color: var(--muted);
-      line-height: 1.75;
-      margin-bottom: 1.2rem;
-    }
-    .collab-text p strong { color: var(--white); font-weight: 500; }
-    .collab-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .collab-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--orange);
-    }
-    .collab-card-name {
-      font-family: var(--font-title);
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.3rem;
-    }
-    .collab-card-sub {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--orange);
-      margin-bottom: 1.5rem;
-    }
-    .collab-card-body {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-    .collab-link {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-weight: 500;
-      font-size: 0.875rem;
-      color: var(--white);
-      text-decoration: none;
-      min-height: 44px; /* WCAG 2.5.8 */
-      transition: color 0.2s;
-    }
-    .collab-link:hover { color: var(--orange); }
-    .collab-link svg { transition: transform 0.2s; }
-    .collab-link:hover svg { transform: translateX(4px); }
-
-    /* ── CONTACTO ── */
-    #contacto {
-      padding: var(--gap) var(--pad);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    #contacto::before {
-      content: 'Hablemos';
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: var(--font-title);
-      font-size: clamp(5rem, 15vw, 14rem);
-      font-weight: 800;
-      color: transparent;
-      -webkit-text-stroke: 1px var(--border);
-      white-space: nowrap;
-      pointer-events: none;
-      letter-spacing: -0.04em;
-      z-index: 0;
-    }
-    .contact-inner {
-      position: relative; z-index: 1;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-    .contact-title {
-      font-family: var(--font-title);
-      font-size: clamp(2.5rem, 5vw, 5rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.0;
-      color: var(--white);
-      margin-bottom: 1.5rem;
-    }
-    .contact-title em {
-      font-style: normal;
-      color: var(--orange);
-    }
-    .contact-sub {
-      font-size: 1rem;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-    }
-    .contact-email {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-family: var(--font-title);
-      font-size: clamp(1.3rem, 2.5vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--white);
-      text-decoration: none;
-      border-bottom: 2px solid var(--orange);
-      padding-bottom: 4px;
-      min-height: 44px; /* WCAG 2.5.8 */
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .contact-email:hover { color: var(--orange); }
-
-    /* ── FOOTER ── */
-    footer {
-      padding: 1.75rem var(--pad);
-      border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 1rem;
-      background: var(--bg);
-    }
-    .footer-copy {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-    .footer-links {
-      display: flex; gap: 1.5rem;
-      list-style: none;
-    }
-    .footer-links a {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-decoration: none;
-      min-height: 24px;
-      display: inline-flex; align-items: center;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--white); }
-
-    /* ── SCROLL REVEAL ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: none; }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 860px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { gap: 1.25rem; }
-
-      #hero { grid-template-columns: 1fr; min-height: auto; padding-top: 4.5rem; }
-      .hero-left { padding: 3rem 1.5rem 2rem; }
-      .hero-right { padding: 2rem 1.5rem 3rem; }
-      .hero-badge-1, .hero-badge-2 { display: none; }
-
-      .about-grid, .collab-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .services-grid { grid-template-columns: 1fr; }
-      .portfolio-grid { grid-template-columns: 1fr; }
-      .portfolio-card:first-child { grid-column: span 1; }
-
-      .section { padding: 4rem 1.5rem; }
-      #contacto { padding: 4rem 1.5rem; }
-      footer { padding: 1.5rem; flex-direction: column; text-align: center; }
-    }
-
-    @media (max-width: 500px) {
-      .nav-links { display: none; }
-      h1 { font-size: clamp(2.5rem, 12vw, 3.5rem); }
-    }
-  </style>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
 
-  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">Ana Maleno</a>
 
-  <!-- NAV -->
-  <nav aria-label="Navegación principal">
-    <a href="#hero" class="nav-logo">Ana<span>.</span>Maleno</a>
-    <ul class="nav-links" role="list">
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-  </nav>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          aria-label="Abrir menú"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="menu" id="menu" role="list">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#enfoque">Enfoque</a></li>
+          <li><a href="#colaboracion">Colaboración</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
   <main id="main">
+    <section class="hero section" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Diseño web a medida · Figma · Penpot · WordPress</p>
 
-    <!-- HERO -->
-    <section id="hero" aria-label="Presentación">
-      <div class="hero-left">
-        <p class="hero-tag" aria-label="Diseñadora gráfica y web en Zaragoza">Diseñadora gráfica &amp; web — Zaragoza</p>
-        <h1>
-          Diseño que<br>
-          <span class="accent">funciona.</span>
-        </h1>
-        <p class="hero-sub">
-          Bellas Artes aplicadas al mundo real. Identidad visual, diseño web con Figma y WordPress para marcas que necesitan comunicar con claridad y sin complejos.
-        </p>
-        <div class="hero-actions">
-          <a href="#portfolio" class="btn btn-primary">Ver proyectos</a>
-          <a href="#contacto" class="btn btn-outline">Hablamos</a>
-        </div>
-      </div>
+          <h1>
+            Webs que
+            <span>se entienden.</span>
+          </h1>
 
-      <div class="hero-right" aria-hidden="true">
-        <div class="hero-photo-frame">
-          <div class="frame-border"></div>
-          <div class="hero-photo-inner">
-            <div class="photo-placeholder-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8d93a8" stroke-width="1.5" aria-hidden="true">
-                <circle cx="12" cy="8" r="4"/>
-                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-              </svg>
-            </div>
-            <span class="photo-placeholder-label">foto_ana.jpg</span>
+          <p class="hero-text">
+            Diseño web a medida en <strong>Figma o Penpot</strong>, con foco en
+            <strong>accesibilidad</strong>, <strong>sostenibilidad</strong> y
+            experiencia real de usuario.
+          </p>
+
+          <p class="hero-text hero-text-secondary">
+            Trabajo desde el diseño, pero pensando en cómo se construye, se mantiene
+            y se usa. Puedo colaborar con tu equipo o trabajar contigo en diseño y desarrollo.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contacto">Cuéntame tu proyecto</a>
+            <a class="button button-secondary" href="#servicios">Ver servicios</a>
           </div>
-          <div class="hero-badge hero-badge-1">
+
+          <ul class="hero-tags" role="list" aria-label="Puntos destacados">
+            <li>Diseño web a medida</li>
+            <li>Open source</li>
+            <li>Accesibilidad</li>
+            <li>Sostenibilidad web</li>
+            <li>Coordinación con desarrollo</li>
+          </ul>
+        </div>
+
+        <div class="hero-media reveal">
+          <figure class="hero-figure">
+            <img
+              src="img/ana-maleno-workspace.png"
+              alt="Ana Maleno trabajando en el diseño de interfaces y piezas visuales desde su escritorio."
+              width="1080"
+              height="1440"
+            />
+          </figure>
+
+          <div class="floating-note floating-note-top" aria-hidden="true">
+            <strong>Diseño a medida</strong>
+            <span>interfaces con intención, no plantillas al azar</span>
+          </div>
+
+          <div class="floating-note floating-note-bottom" aria-hidden="true">
             <strong>Torrezno Estudio</strong>
-            Diseño + Desarrollo
-          </div>
-          <div class="hero-badge hero-badge-2">
-            <strong>Bellas Artes</strong>
-            + Diseño web
+            <span>diseño y desarrollo cuando el proyecto necesita equipo completo</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SOBRE MÍ -->
-    <section id="sobre-mi" class="section section-alt" aria-labelledby="sobre-titulo">
-      <p class="section-label reveal" aria-hidden="true">01 / Sobre mí</p>
-      <h2 id="sobre-titulo" class="reveal">Formación <em>completa,</em><br>criterio propio.</h2>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>Estudié <strong>Bellas Artes</strong> y me especialicé en diseño gráfico. La historia del arte, los museos y la arquitectura no son solo aficiones — son el filtro con el que proceso cada proyecto.</p>
-          <p>Ahora combino ese bagaje con diseño web: <strong>prototipo en Figma</strong> y construyo en <strong>WordPress</strong>. El resultado es diseño que tiene intención en cada decisión, no solo en la superficie.</p>
-          <p>Trabajo con emprendedores que quieren una identidad visual coherente y una web a la altura. Sin rodeos, sin plantillas genéricas.</p>
-          <div class="about-chips" role="list" aria-label="Habilidades">
-            <span class="chip" role="listitem">Bellas Artes</span>
-            <span class="chip" role="listitem">Diseño gráfico</span>
-            <span class="chip" role="listitem">Figma</span>
-            <span class="chip" role="listitem">WordPress</span>
-            <span class="chip" role="listitem">Branding</span>
-            <span class="chip" role="listitem">Historia del arte</span>
-          </div>
+    <section class="section section-alt" id="sobre-mi" aria-labelledby="sobre-mi-title">
+      <div class="container about-grid">
+        <div class="section-head reveal">
+          <p class="eyebrow">Sobre mí</p>
+          <h2 id="sobre-mi-title">Diseño con criterio visual, contexto y cuidado.</h2>
         </div>
-        <div class="about-stats reveal">
-          <div class="stat-row">
-            <div class="stat-val">100<span>%</span></div>
-            <div class="stat-desc">Proyectos diseñados desde cero, sin plantillas genéricas</div>
-          </div>
-          <div class="stat-row">
-            <div class="stat-val">2</div>
-            <div class="stat-desc">Disciplinas combinadas: gráfico + web</div>
-          </div>
-          <div class="stat-row">
-            <div class="stat-val">∞</div>
-            <div class="stat-desc">Revisiones hasta que quede exactamente bien</div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="section" aria-labelledby="servicios-titulo">
-      <p class="section-label reveal" aria-hidden="true">02 / Servicios</p>
-      <h2 id="servicios-titulo" class="reveal">Lo que <em>hago.</em></h2>
-      <div class="services-grid reveal" role="list" aria-label="Servicios ofrecidos">
-        <article class="service-card" role="listitem">
-          <div class="service-idx" aria-hidden="true">01</div>
-          <h3>Diseño gráfico</h3>
-          <p class="service-desc">Identidad visual, cartelería, piezas para redes sociales y materiales de comunicación. Cada pieza, pensada para tu marca.</p>
-          <div class="service-tags" aria-label="Herramientas y entregables">
-            <span class="service-tag">Identidad visual</span>
-            <span class="service-tag">Cartelería</span>
-            <span class="service-tag">RRSS</span>
-          </div>
-        </article>
-        <article class="service-card" role="listitem">
-          <div class="service-idx" aria-hidden="true">02</div>
-          <h3>Diseño web con Figma</h3>
-          <p class="service-desc">Prototipado y diseño de interfaces en Figma. Sitios web con criterio visual antes de escribir una sola línea de código.</p>
-          <div class="service-tags" aria-label="Herramientas y entregables">
-            <span class="service-tag">Figma</span>
-            <span class="service-tag">UI/UX</span>
-            <span class="service-tag">Prototipado</span>
-          </div>
-        </article>
-        <article class="service-card" role="listitem">
-          <div class="service-idx" aria-hidden="true">03</div>
-          <h3>Web en WordPress</h3>
-          <p class="service-desc">Implementación de sitios en WordPress con atención al detalle. Con soporte técnico de desarrollo cuando el proyecto lo necesita.</p>
-          <div class="service-tags" aria-label="Herramientas y entregables">
-            <span class="service-tag">WordPress</span>
-            <span class="service-tag">Elementor</span>
-            <span class="service-tag">Gutenberg</span>
-          </div>
-        </article>
-      </div>
-    </section>
+        <div class="about-copy reveal">
+          <p>
+            Vengo de <strong>Bellas Artes</strong> y del
+            <strong>diseño gráfico</strong>, y hoy aplico esa base a proyectos
+            digitales donde importa tanto cómo se ve una web como
+            <strong>cómo se entiende y cómo se usa</strong>.
+          </p>
 
-    <!-- PORTFOLIO -->
-    <section id="portfolio" class="section section-alt" aria-labelledby="portfolio-titulo">
-      <p class="section-label reveal" aria-hidden="true">03 / Portfolio</p>
-      <h2 id="portfolio-titulo" class="reveal">Trabajo <em>reciente.</em></h2>
-      <div class="portfolio-grid reveal">
-        <article class="portfolio-card">
-          <div class="portfolio-thumb" role="img" aria-label="Proyecto: Identidad visual de marca">
-            <span class="portfolio-thumb-label" aria-hidden="true">proyecto_01.jpg</span>
-            <div class="portfolio-overlay" aria-hidden="true">
-              <span class="portfolio-overlay-cta">Ver proyecto →</span>
-            </div>
-          </div>
-          <div class="portfolio-meta">
-            <div class="portfolio-title">Identidad visual de marca</div>
-            <div class="portfolio-cat">Branding · 2024</div>
-          </div>
-        </article>
-        <article class="portfolio-card">
-          <div class="portfolio-thumb" role="img" aria-label="Proyecto: Web para emprendedora">
-            <span class="portfolio-thumb-label" aria-hidden="true">proyecto_02.jpg</span>
-            <div class="portfolio-overlay" aria-hidden="true">
-              <span class="portfolio-overlay-cta">Ver proyecto →</span>
-            </div>
-          </div>
-          <div class="portfolio-meta">
-            <div class="portfolio-title">Web para emprendedora</div>
-            <div class="portfolio-cat">Figma + WordPress · 2024</div>
-          </div>
-        </article>
-        <article class="portfolio-card">
-          <div class="portfolio-thumb" role="img" aria-label="Proyecto: Cartelería y RRSS">
-            <span class="portfolio-thumb-label" aria-hidden="true">proyecto_03.jpg</span>
-            <div class="portfolio-overlay" aria-hidden="true">
-              <span class="portfolio-overlay-cta">Ver proyecto →</span>
-            </div>
-          </div>
-          <div class="portfolio-meta">
-            <div class="portfolio-title">Cartelería y RRSS</div>
-            <div class="portfolio-cat">Diseño gráfico · 2024</div>
-          </div>
-        </article>
-      </div>
-    </section>
+          <p>
+            Me interesa el diseño que ayuda a comunicar mejor, ordenar el contenido,
+            facilitar la navegación y crear experiencias que no excluyan a nadie.
+            Por eso tengo muy presentes la <strong>accesibilidad</strong>, la
+            <strong>sostenibilidad web</strong> y la lógica real de implementación.
+          </p>
 
-    <!-- COLABORACIÓN -->
-    <section id="colaboracion" class="section" aria-labelledby="collab-titulo">
-      <p class="section-label reveal" aria-hidden="true">04 / Colaboración</p>
-      <h2 id="collab-titulo" class="reveal">Proyectos que van <em>más lejos.</em></h2>
-      <div class="collab-inner">
-        <div class="collab-text reveal">
-          <p>Para proyectos que necesitan diseño y desarrollo al mismo tiempo, colaboro con <strong>Marta Torre</strong>, desarrolladora web independiente.</p>
-          <p>Juntas formamos <strong>Torrezno Estudio</strong>, donde el diseño y la implementación técnica trabajan desde el primer día en la misma dirección. Sin fricciones, sin versiones perdidas en el correo.</p>
-        </div>
-        <div class="reveal">
-          <div class="collab-card">
-            <div class="collab-card-name">Torrezno Estudio</div>
-            <div class="collab-card-sub">Diseño + Desarrollo web</div>
-            <p class="collab-card-body">Un estudio boutique donde el diseño y el desarrollo técnico conviven desde el primer briefing. Webs que se ven bien y funcionan bien.</p>
-            <a href="https://torreznoestudio.com" class="collab-link" target="_blank" rel="noopener" aria-label="Conoce Torrezno Estudio (abre en nueva pestaña)">
-              Conoce el estudio
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
+          <p>
+            También participo en entornos y proyectos vinculados al
+            <strong>open source</strong>, y me siento cómoda trabajando en coordinación
+            con otros equipos para que el diseño no quede aislado del desarrollo,
+            sino que forme parte del proyecto desde el inicio.
+          </p>
+
+          <ul class="pill-list" role="list" aria-label="Áreas de trabajo">
+            <li>Bellas Artes</li>
+            <li>Diseño gráfico</li>
+            <li>Diseño web</li>
+            <li>Figma</li>
+            <li>Penpot</li>
+            <li>WordPress</li>
+            <li>Open source</li>
+            <li>Accesibilidad</li>
+            <li>Sostenibilidad</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- CONTACTO -->
-    <section id="contacto" aria-labelledby="contacto-titulo">
-      <div class="contact-inner reveal">
-        <p class="section-label" style="justify-content:center" aria-hidden="true">05 / Contacto</p>
-        <h2 class="contact-title" id="contacto-titulo">
-          ¿Tienes un proyecto<br><em>en mente?</em>
-        </h2>
-        <p class="contact-sub">Cuéntame qué necesitas. Sin compromisos.</p>
-        <a href="mailto:hola@anamaleno.design" class="contact-email">
-          hola@anamaleno.design
-        </a>
+    <section class="section" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Servicios</p>
+          <h2 id="servicios-title">Qué puedo aportar a tu proyecto.</h2>
+        </div>
+
+        <div class="cards-grid">
+          <article class="service-card reveal">
+            <h3>Diseño web a medida</h3>
+            <p>
+              Diseño de webs y landings con estructura clara, jerarquía visual
+              cuidada y decisiones pensadas para que el proyecto se entienda mejor.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Diseño en Figma o Penpot</h3>
+            <p>
+              Propuestas visuales preparadas para facilitar revisiones, trabajo
+              compartido y una implementación más ordenada.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Diseño orientado a WordPress</h3>
+            <p>
+              Diseño páginas y componentes teniendo en cuenta cómo se van a usar
+              después en WordPress y cómo encajan dentro del sitio completo.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Diseño gráfico aplicado</h3>
+            <p>
+              Piezas visuales y materiales de apoyo para proyectos que necesitan
+              coherencia entre la parte gráfica y la parte web.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Revisión visual y de UX</h3>
+            <p>
+              Si tu web ya existe, puedo ayudarte a detectar mejoras en claridad,
+              legibilidad, experiencia de uso y consistencia visual.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <h3>Trabajo coordinado con desarrollo</h3>
+            <p>
+              El diseño no se queda en una pantalla bonita: se plantea pensando
+              en cómo se construye y cómo va a vivir después en producción.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
+    <section class="section section-alt" id="enfoque" aria-labelledby="enfoque-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Enfoque</p>
+          <h2 id="enfoque-title">Cómo entiendo un buen diseño web.</h2>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card reveal">
+            <h3>Accesibilidad</h3>
+            <p>
+              Contraste, legibilidad, orden, jerarquía y decisiones que tengan en
+              cuenta a personas distintas, no a una única forma de navegar.
+            </p>
+          </article>
+
+          <article class="value-card reveal">
+            <h3>Sostenibilidad</h3>
+            <p>
+              Menos ruido, menos peso innecesario y más intención en cada elemento.
+              Lo visual también puede ser más consciente.
+            </p>
+          </article>
+
+          <article class="value-card reveal">
+            <h3>Usuarios son personas</h3>
+            <p>
+              Detrás de cada pantalla hay alguien intentando entender, confiar o
+              resolver algo. Diseñar también es acompañar eso.
+            </p>
+          </article>
+
+          <article class="value-card reveal">
+            <h3>Comunicación clara</h3>
+            <p>
+              Cuido mucho el trato, la organización y la forma de trabajar para
+              que el proceso sea cercano, ordenado y fácil de seguir.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="colaboracion" aria-labelledby="colaboracion-title">
+      <div class="container collaboration-grid">
+        <div class="section-head reveal">
+          <p class="eyebrow">Colaboración</p>
+          <h2 id="colaboracion-title">Solo diseño o diseño + desarrollo.</h2>
+        </div>
+
+        <div class="collaboration-copy reveal">
+          <p>
+            Trabajo de forma independiente en proyectos de diseño web, y también
+            colaboro con <strong>Marta Torre</strong> en proyectos que necesitan
+            una coordinación más estrecha entre diseño e implementación.
+          </p>
+
+          <p>
+            Juntas damos forma a proyectos dentro de
+            <strong>Torrezno Estudio</strong>, donde diseño y desarrollo se plantean
+            con una misma dirección desde el briefing hasta la entrega.
+          </p>
+
+          <p>
+            Eso significa que puedes contratar solo el diseño si ya cuentas con una
+            persona o equipo de desarrollo, o trabajar con nosotras si necesitas
+            abordar el proyecto de forma conjunta.
+          </p>
+        </div>
+
+        <aside class="studio-box reveal" aria-label="Información sobre Torrezno Estudio">
+          <p class="studio-label">Torrezno Estudio</p>
+          <h3>Diseño y desarrollo sin fricciones innecesarias.</h3>
+          <p>
+            Una colaboración pensada para proyectos que necesitan criterio visual,
+            implementación cuidada y comunicación fluida entre ambas partes.
+          </p>
+          <a class="text-link" href="https://torreznoestudio.com" target="_blank" rel="noopener">
+            Ver el estudio
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="container contact-box reveal">
+        <p class="eyebrow eyebrow-center">Contacto</p>
+        <h2 id="contacto-title">Si tienes un proyecto en mente, lo hablamos.</h2>
+        <p class="contact-text">
+          Si buscas una propuesta visual cuidada, diseño web a medida y una forma
+          de trabajar clara y cercana, escríbeme.
+        </p>
+        <a class="contact-mail" href="mailto:hola@anamaleno.design">hola@anamaleno.design</a>
+      </div>
+    </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer role="contentinfo">
-    <p class="footer-copy">© 2025 Ana Maleno — anamaleno.design</p>
-    <ul class="footer-links" role="list">
-      <li><a href="https://www.linkedin.com/in/anamaleno" target="_blank" rel="noopener" aria-label="LinkedIn de Ana Maleno (abre en nueva pestaña)">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/anamaleno" target="_blank" rel="noopener" aria-label="Instagram de Ana Maleno (abre en nueva pestaña)">Instagram</a></li>
-      <li><a href="mailto:hola@anamaleno.design" aria-label="Enviar email a Ana Maleno">Email</a></li>
-    </ul>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>© 2026 Ana Maleno · anamaleno.design</p>
+      <p>Diseño hecho por Ana Maleno · Desarrollo por Marta Torre</p>
+    </div>
   </footer>
 
-  <script>
-    // Scroll reveal con IntersectionObserver
-    const revealEls = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          // Pequeño stagger entre hermanos
-          const siblings = [...entry.target.parentElement.querySelectorAll('.reveal:not(.visible)')];
-          const idx = siblings.indexOf(entry.target);
-          setTimeout(() => entry.target.classList.add('visible'), idx * 60);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    revealEls.forEach(el => io.observe(el));
-  </script>
-
+  <script src="js/main.js"></script>
 </body>
 </html>
